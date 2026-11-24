@@ -572,7 +572,7 @@ rhel9cis_firewall: firewalld
 
 # Section 5
 
-rhel9_cis_sshd_config_file: /etc/ssh/sshd_config
+rhel9cis_sshd_config_file: /etc/ssh/sshd_config
 
 ## 5.1.8 Note the following to understand precedence and layout, comma separated
 rhel9cis_sshd_allowusers: ''

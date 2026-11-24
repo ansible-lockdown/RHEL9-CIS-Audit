@@ -40,6 +40,8 @@
 - 5.4.2.7: rhel9cis_playbook_user excluded
 - syver.yml includes section 4.1 and 6.2 files without gates
 - 5.3.3.2.1, 5.3.3.2.2: difok and minlen accept any compliant value
+- 5.1.19: config file check reads rhel9cis_sshd_config_file
+- vars: rhel9_cis_sshd_config_file renamed to rhel9cis_sshd_config_file
 
 ## Sept 2026 - benchmark v3.0.0
 

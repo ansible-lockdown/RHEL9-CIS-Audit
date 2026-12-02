@@ -8,18 +8,18 @@ command:
     exec: 'grep -Phs -- ''xattr'' /etc/audit/rules.d/*.rules'
     exit-status: 0
     stdout:
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
     meta:
       server: 2
       workstation: 2
@@ -33,18 +33,18 @@ command:
     exec: 'auditctl -l | grep -P -- ''xattr'''
     exit-status: 0
     stdout:
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?setxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fsetxattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?removexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?lremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?fremovexattr(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_mod\s*$/'
     meta:
       server: 2
       workstation: 2

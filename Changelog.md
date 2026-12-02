@@ -1,6 +1,18 @@
 # Changes to RHEL9-CIS-Audit
 
 ## CIS Benchmark 3.0.0
+## December 2026 - QA fixes
+
+- run_audit.sh uses syver v0.22.0 by default, syver-version: 0.22.0
+- vars: min_int_uid, rhel9cis_chrony_user
+- 1.1.2.x: fstab option tests ignore commented lines
+- 2.3.3: chronyd user read from rhel9cis_chrony_user
+- 6.2.2.2 - 6.2.2.4: auditd.conf settings anchored
+- 6.2.3.x: interactive UID read from min_int_uid
+- 6.2.4.1 - 6.2.4.4: empty log_file and missing log directory fail
+- 6.2.4.8 - 6.2.4.10: one file test per audit tool
+- 7.2.2: shadow checked with a file test
+
 ## November 2026 - QA fixes
 
 - run_audit.sh uses syver v0.20.0 by default

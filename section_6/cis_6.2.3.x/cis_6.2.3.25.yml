@@ -8,12 +8,12 @@ command:
     exec: 'grep -Phs -- ''rename'' /etc/audit/rules.d/*.rules'
     exit-status: 0
     stdout:
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
     meta:
       server: 2
       workstation: 2
@@ -27,12 +27,12 @@ command:
     exec: 'auditctl -l | grep -P -- ''rename'''
     exit-status: 0
     stdout:
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
-    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b64 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?rename(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
+    - '/^\s*-a (always,exit|exit,always) -F arch=b32 .*-S (\S+,)?renameat2(,\S+)? (.* )?-F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)delete\s*$/'
     meta:
       server: 2
       workstation: 2

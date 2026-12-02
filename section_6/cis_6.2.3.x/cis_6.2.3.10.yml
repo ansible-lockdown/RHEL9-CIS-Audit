@@ -8,13 +8,12 @@ command:
     skip: {{ not .Vars.run_heavy_tests }}
     skip-reason: heavy filesystem scans are disabled (run_heavy_tests is false)
     exec: |
-      UID_MIN=$(awk '/^\s*UID_MIN/ {print $2}' /etc/login.defs)
       RUNNING=$(auditctl -l)
       for P in $(findmnt -n -l -k -it "$(awk '/nodev/ { print $2 }' /proc/filesystems | paste -sd,)" | grep -Pv "noexec|nosuid" | awk '{print $1}'); do
         find "$P" -xdev \( -path "*/containers/storage/*" -o -path "*/containerd/*" -o -path "*/kubelet/*" -o -path "/snap/*" \) -prune -o -perm /6000 -type f -print 2>/dev/null
       done | sort -u | while read -r F; do
-        grep -hs -- "path=$F " /etc/audit/rules.d/*.rules | grep -P -- '-a\s+(always,exit|exit,always)' | grep -P -- '-F\s+perm=x' | grep -P -- "-F\s+auid>=$UID_MIN" | grep -Pq -- '-F\s+auid!=(unset|-1|4294967295)' || echo "MISSING or incomplete on-disk rule: $F"
-        printf '%s\n' "$RUNNING" | grep -- "path=$F " | grep -P -- '-a\s+(always,exit|exit,always)' | grep -P -- '-F\s+perm=x' | grep -P -- "-F\s+auid>=$UID_MIN" | grep -Pq -- '-F\s+auid!=(unset|-1|4294967295)' || echo "MISSING or incomplete loaded rule: $F"
+        grep -hs -- "path=$F " /etc/audit/rules.d/*.rules | grep -P -- '-a\s+(always,exit|exit,always)' | grep -P -- '-F\s+perm=x' | grep -P -- "-F\s+auid>={{ .Vars.min_int_uid }}" | grep -Pq -- '-F\s+auid!=(unset|-1|4294967295)' || echo "MISSING or incomplete on-disk rule: $F"
+        printf '%s\n' "$RUNNING" | grep -- "path=$F " | grep -P -- '-a\s+(always,exit|exit,always)' | grep -P -- '-F\s+perm=x' | grep -P -- "-F\s+auid>={{ .Vars.min_int_uid }}" | grep -Pq -- '-F\s+auid!=(unset|-1|4294967295)' || echo "MISSING or incomplete loaded rule: $F"
       done
       echo check_complete
     exit-status: 0

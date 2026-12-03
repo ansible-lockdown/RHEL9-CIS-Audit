@@ -537,6 +537,9 @@ rhel9cis_openldap_clients_required: false
 rhel9cis_telnet_required: false
 rhel9cis_tftp_client: false
 
+## 2.3.3 Time synchronization - user chronyd runs as
+rhel9cis_chrony_user: chrony
+
 # Section 3
 ## Section 3 vars
 ## Sysctl
@@ -642,3 +645,7 @@ rhel9cis_logfile_perms_exclude: []
 
 # Control 7.1.12
 rhel9cis_exclude_unowned_search_path: \( ! -path "/run/user/*" -a ! -path "/proc/*" -a ! -path "*/containerd/*" -a ! -path "*/kubelet/pods/*" -a ! -path "*/kubelet/plugins/*" -a ! -path "/sys/fs/cgroup/memory/*" -a ! -path "/var/*/private/*" \)
+
+# Control 6.2.3.x lowest interactive UID in the audit rules (the role passes the UID_MIN it discovered)
+# Running run_audit.sh on its own: set this to UID_MIN from /etc/login.defs when the host does not use 1000
+min_int_uid: 1000

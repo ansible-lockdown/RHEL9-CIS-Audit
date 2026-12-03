@@ -24,6 +24,7 @@
 # June 2026     Changed OS discovery to use BENCHMARK_OS variable to allow for future OS discovery and audit alignment
 # July 2026     Updated goss version discovery
 # November 2026 Minimum syver 0.20.0, default AUDIT_FILE syver.yml, goss naming changed to syver
+# December 2026 Minimum syver 0.22.0
 # November 2026 OS name/version metadata default when /etc/os-release is missing
 # Variables in upper case tend to be able to be adjusted
 # lower case variables are discovered or built from other variables
@@ -35,7 +36,7 @@ BENCHMARK_OS=RHEL9
 
 # Audit host Variables
 AUDIT_BIN="${AUDIT_BIN:-/usr/local/bin/syver}"  # location of the syver executable
-AUDIT_BIN_MIN_VER="0.20.0"
+AUDIT_BIN_MIN_VER="0.22.0"
 AUDIT_FILE="${AUDIT_FILE:-syver.yml}"  # the default syver file used by the audit provided by the audit configuration
 AUDIT_CONTENT_LOCATION="${AUDIT_CONTENT_LOCATION:-/opt}"  # Location of the audit configuration file as available to the OS
 

@@ -27,7 +27,7 @@ file:
     exists: true
     path: /etc/fstab
     contents:
-    - '/\s\/var\/log\/audit\s.*nodev/'
+    - '/^\s*[^#\s]\S*\s+\/var\/log\/audit\s+\S+\s+\S*\bnodev\b/'
     meta:
       server: 1
       workstation: 1

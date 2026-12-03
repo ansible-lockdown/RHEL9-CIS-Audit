@@ -2,16 +2,13 @@
 
 {{ if .Vars.rhel9cis_level_1 }}
   {{ if .Vars.rhel9cis_rule_7_2_2 }}
-command:
+file:
   nopasswd_shadow:
     title: 7.2.2 | Ensure /etc/shadow password fields are not empty
-    exec: |
-      awk -F: '($2 == "") { print "FAIL: " $1 " does not have a password" }' /etc/shadow
-      echo "scan_done"
-    exit-status: 0
-    stdout:
-    - '/^scan_done$/'
-    - '!/^FAIL:/'
+    path: /etc/shadow
+    exists: true
+    contents:
+    - '!/^[^:]+::/'
     meta:
       server: 1
       workstation: 1

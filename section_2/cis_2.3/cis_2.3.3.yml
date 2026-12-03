@@ -29,13 +29,13 @@ command:
       - 2.3.3
       NIST800-53R5: AC-6
   cis_2_3_3_chronyd_process_user:
-    title: 2.3.3 | Ensure chrony is not run as the root user | chronyd runs as chrony
+    title: 2.3.3 | Ensure chrony is not run as the root user | chronyd runs as the chrony user
     skip: {{ not .Discovered.chronyd_running }}
     skip-reason: chronyd is not running
-    exec: ps -C chronyd -o user= || true
+    exec: ps -C chronyd -o user:32= || true
     exit-status: 0
     stdout:
-    - '/^\s*chrony\s*$/'
+    - '/^\s*{{ .Vars.rhel9cis_chrony_user }}\s*$/'
     - '!/^\s*root\s*$/'
     meta:
       server: 1

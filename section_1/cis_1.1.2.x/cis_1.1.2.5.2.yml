@@ -27,7 +27,7 @@ file:
     exists: true
     path: /etc/fstab
     contents:
-    - '/\s\/var\/tmp\s.*nodev/'
+    - '/^\s*[^#\s]\S*\s+\/var\/tmp\s+\S+\s+\S*\bnodev\b/'
     meta:
       server: 1
       workstation: 1

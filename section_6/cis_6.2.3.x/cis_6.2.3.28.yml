@@ -8,7 +8,7 @@ command:
     exec: 'grep -Phs -- ''setfacl'' /etc/audit/rules.d/*.rules'
     exit-status: 0
     stdout:
-    - '/^\s*-a (always,exit|exit,always)( -F arch=b(32|64))?( -S all)? -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_chng\s*$/'
+    - '/^\s*-a (always,exit|exit,always)( -F arch=b(32|64))?( -S all)? -F path=/usr/bin/setfacl -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_chng\s*$/'
     meta:
       server: 2
       workstation: 2
@@ -23,7 +23,7 @@ command:
     exec: 'auditctl -l | grep -P -- ''setfacl'''
     exit-status: 0
     stdout:
-    - '/^\s*-a (always,exit|exit,always)( -F arch=b(32|64))?( -S all)? -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_chng\s*$/'
+    - '/^\s*-a (always,exit|exit,always)( -F arch=b(32|64))?( -S all)? -F path=/usr/bin/setfacl -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) (-k |-F key=)perm_chng\s*$/'
     meta:
       server: 2
       workstation: 2

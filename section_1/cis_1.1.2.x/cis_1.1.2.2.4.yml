@@ -14,33 +14,23 @@ mount:
       workstation: 1
       CIS_ID:
       - 1.1.2.2.4
-      CISv8: 3.3
-      CISv8_IG1: true
-      CISv8_IG2: true
-      CISv8_IG3: true
-      NIST800-53R5:
-      - CM-7
-      - AC-3
-      - MP-2
+      NIST800-53R5: CM-7
+      CCI:
+      - CCI-001764
 file:
   dev_shm_noexec_fstab_options:
     title: 1.1.2.2.4 | Ensure noexec option set on /dev/shm partition
     exists: true
     path: /etc/fstab
     contents:
-    - '/\s\/dev\/shm.*noexec/'
+    - '/^\s*[^#\s]\S*\s+\/dev\/shm\s+\S+\s+\S*\bnoexec\b/'
     meta:
       server: 1
       workstation: 1
       CIS_ID:
       - 1.1.2.2.4
-      CISv8: 3.3
-      CISv8_IG1: true
-      CISv8_IG2: true
-      CISv8_IG3: true
-      NIST800-53R5:
-      - CM-7
-      - AC-3
-      - MP-2
+      NIST800-53R5: CM-7
+      CCI:
+      - CCI-001764
   {{ end }}
 {{ end }}

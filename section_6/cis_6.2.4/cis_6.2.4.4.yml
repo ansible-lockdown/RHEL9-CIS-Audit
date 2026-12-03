@@ -1,0 +1,43 @@
+---
+
+{{ if .Vars.rhel9cis_level_2 }}
+  {{ if .Vars.rhel9cis_rule_6_2_4_4 }}
+command:
+  audit_logfile_group_setting:
+    title: 6.2.4.4 | Ensure audit log files group owner is configured | log_group
+    exec: 'grep -Po ''^\s*log_group\s*=\s*\K\S+'' /etc/audit/auditd.conf'
+    exit-status: 0
+    stdout:
+    - '/^(root|adm)$/'
+    meta:
+      server: 2
+      workstation: 2
+      CIS_ID:
+      - 6.2.4.4
+      NIST800-53R5: AU-9
+  audit_logfile_group:
+    title: 6.2.4.4 | Ensure audit log files group owner is configured | files
+    exec: |
+      l_dir=""
+      [ -f /etc/audit/auditd.conf ] && l_dir="$(awk -F= '/^\s*log_file\s*=/{print $2}' /etc/audit/auditd.conf | xargs)"
+      if [ -z "$l_dir" ]; then
+        echo "FAIL: log_file is not set in /etc/audit/auditd.conf"
+      elif [ ! -d "$(dirname "$l_dir")" ]; then
+        echo "FAIL: audit log directory $(dirname "$l_dir") does not exist"
+      else
+        l_dir="$(dirname "$l_dir")"
+        find "$l_dir" -maxdepth 1 -type f ! -group root ! -group adm -printf 'FAIL: %p is group owned by %g\n'
+      fi
+      echo "scan_done"
+    exit-status: 0
+    stdout:
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
+    meta:
+      server: 2
+      workstation: 2
+      CIS_ID:
+      - 6.2.4.4
+      NIST800-53R5: AU-9
+  {{ end }}
+{{ end }}

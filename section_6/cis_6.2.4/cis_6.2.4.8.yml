@@ -1,0 +1,21 @@
+---
+
+{{ if .Vars.rhel9cis_level_2 }}
+  {{ if .Vars.rhel9cis_rule_6_2_4_8 }}
+file:
+{{- range mkSlice "/sbin/auditctl" "/sbin/aureport" "/sbin/ausearch" "/sbin/autrace" "/sbin/auditd" "/sbin/augenrules" }}
+  audit_tools_mode_{{ . }}:
+    title: 6.2.4.8 | Ensure audit tools mode is configured
+    path: {{ . }}
+    exists: true
+    mode:
+      match-regexp: '^[0-7][0-7][0145][0145]$'
+    meta:
+      server: 2
+      workstation: 2
+      CIS_ID:
+      - 6.2.4.8
+      NIST800-53R5: AU-9
+{{- end }}
+  {{ end }}
+{{ end }}

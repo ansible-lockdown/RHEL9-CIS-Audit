@@ -1,0 +1,20 @@
+---
+
+{{ if .Vars.rhel9cis_level_2 }}
+  {{ if .Vars.rhel9cis_rule_6_2_4_10 }}
+file:
+{{- range mkSlice "/sbin/auditctl" "/sbin/aureport" "/sbin/ausearch" "/sbin/autrace" "/sbin/auditd" "/sbin/augenrules" }}
+  audit_tools_group_{{ . }}:
+    title: 6.2.4.10 | Ensure audit tools group owner is configured
+    path: {{ . }}
+    exists: true
+    group: root
+    meta:
+      server: 2
+      workstation: 2
+      CIS_ID:
+      - 6.2.4.10
+      NIST800-53R5: AU-9
+{{- end }}
+  {{ end }}
+{{ end }}

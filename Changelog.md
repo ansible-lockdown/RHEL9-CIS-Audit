@@ -3,6 +3,9 @@
 ## CIS Benchmark 3.0.0
 ## December 2026 - QA fixes
 
+- 1.1.2.1.2 - 1.1.2.1.4: skipped when /tmp is not a separate partition or tmpfs
+- 5.2.12: sugroup members read from rhel9cis_sugroup_members
+- 7.1.12: subuid and subgid ranges excluded
 - run_audit.sh uses syver v0.22.0 by default, syver-version: 0.22.0
 - vars: min_int_uid, rhel9cis_chrony_user
 - 1.1.2.x: fstab option tests ignore commented lines

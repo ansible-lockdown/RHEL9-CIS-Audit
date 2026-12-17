@@ -18,11 +18,11 @@ file:
       - AC-3
       - MP-2
   sugroup_etc_group:
-    title: 5.2.12 | Ensure access to the su command is restricted | group is empty
+    title: 5.2.12 | Ensure access to the su command is restricted | group holds only the allowed members
     path: /etc/group
     exists: true
     contents:
-    - '/^{{ .Vars.rhel9cis_sugroup }}:[^:]*:[0-9]+:$/'
+    - '/^{{ .Vars.rhel9cis_sugroup }}:[^:]*:[0-9]+:{{ .Vars.rhel9cis_sugroup_members }}$/'
     meta:
       server: 1
       workstation: 1

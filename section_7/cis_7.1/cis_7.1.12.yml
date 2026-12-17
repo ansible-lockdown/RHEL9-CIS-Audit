@@ -8,8 +8,18 @@ command:
     skip: {{ not .Vars.run_heavy_tests }}
     skip-reason: heavy filesystem scans are disabled (run_heavy_tests is false)
     exec: |
+      set -f; set --
+      for f in uid gid; do
+        [ -r "/etc/sub$f" ] || continue
+        while IFS=: read -r _n s c || [ -n "$_n" ]; do
+          case "$s" in ''|*[!0-9]*) continue ;; esac
+          case "$c" in ''|*[!0-9]*) continue ;; esac
+          [ "$s" -gt 0 ] || continue
+          set -- "$@" ! \( -$f +$((s-1)) -$f -$((s+c)) \)
+        done < "/etc/sub$f"
+      done
       findmnt -Dkerno fstype,target | awk '($1 !~ /^[[:space:]]*(nfs|proc|cifs|smb|vfat|iso9660|efivarfs|selinuxfs|ncpfs)/ && $2 !~ /^(\/run|\/tmp|\/var\/tmp)(\/|$)/){print $2}' | while IFS= read -r l_mount; do
-        find "$l_mount" -mount -xdev \( -path "*/containers/storage/*" -o -path "*/containerd/*" -o -path "*/kubelet/*" -o -path "*/docker/*" -o -path "/sys/*" -o -path "/snap/*" -o -path "/boot/efi/*" \) -prune -o \( -type f -o -type d \) \( -nouser -o -nogroup \) -printf 'FAIL: %u %g %p\n' 2>/dev/null
+        find "$l_mount" -mount -xdev \( -path "*/containers/storage/*" -o -path "*/containerd/*" -o -path "*/kubelet/*" -o -path "*/docker/*" -o -path "/sys/*" -o -path "/snap/*" -o -path "/boot/efi/*" \) -prune -o \( -type f -o -type d \) "$@" \( -nouser -o -nogroup \) -printf 'FAIL: %u %g %p\n' 2>/dev/null
       done
       echo "scan_done"
     exit-status: 0

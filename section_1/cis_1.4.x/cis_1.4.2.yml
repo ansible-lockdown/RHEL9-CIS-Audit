@@ -9,7 +9,8 @@ file:
     exists: true
     owner: root
     group: root
-    mode: "0600"
+    mode:
+      match-regexp: '^0[0246]00$'
     meta:
       server: 1
       workstation: 1
@@ -22,7 +23,8 @@ file:
     exists: true
     owner: root
     group: root
-    mode: "0600"
+    mode:
+      match-regexp: '^0[0246]00$'
     meta:
       server: 1
       workstation: 1
@@ -37,7 +39,8 @@ file:
     exists: true
     owner: root
     group: root
-    mode: "0600"
+    mode:
+      match-regexp: '^0[0246]00$'
     meta:
       server: 1
       workstation: 1

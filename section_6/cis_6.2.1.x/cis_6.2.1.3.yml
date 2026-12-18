@@ -20,7 +20,7 @@ command:
       - SI-5
   audit_backlog_grubby:
     title: 6.2.1.3 | Ensure audit_backlog_limit is configured | all boot entries
-    exec: 'grubby --info=ALL | grep ''^args='' | awk ''{ if (match($0, /audit_backlog_limit=[0-9]+/)) { v=substr($0, RSTART + 20, RLENGTH - 20); if (v + 0 < 8192) bad++ } else bad++ } END { print bad + 0 }'''
+    exec: 'grubby --info=ALL | grep ''^args='' | awk ''{ s = $0; v = ""; while (match(s, /audit_backlog_limit=[0-9]+/)) { v = substr(s, RSTART + 20, RLENGTH - 20); s = substr(s, RSTART + RLENGTH) } if (v == "" || v + 0 < 8192) bad++ } END { print bad + 0 }'''
     exit-status: 0
     stdout:
     - '/^0$/'

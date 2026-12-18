@@ -18,5 +18,17 @@ command:
       CIS_ID:
       - 1.6.1
       NIST800-53R5: SC-6
+  crypto_policies_applied:
+    title: 1.6.1 | Ensure system wide crypto policy is not legacy | applied policy matches the configured policy
+    skip: {{ not .Vars.rhel9cis_crypto_policy_ansiblemanaged }}
+    skip-reason: the crypto policy is not managed, rhel9cis_crypto_policy_ansiblemanaged is false
+    exec: update-crypto-policies --check
+    exit-status: 0
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 1.6.1
+      NIST800-53R5: SC-6
   {{ end }}
 {{ end }}

@@ -8,7 +8,7 @@ command:
     exec: 'grep -rPsih -- ''^\h*Defaults\h+([^#]+,\h*)?logfile\h*='' /etc/sudoers /etc/sudoers.d'
     exit-status: 0
     stdout:
-    - '/(?i)^\s*Defaults\s+([^#]+,\s*)?logfile\s*=\s*"?/var/log/sudo\.log/'
+    - '/(?i)^\s*Defaults\s+([^#]+,\s*)?logfile\s*=\s*"?{{ .Vars.rhel9cis_sudolog_location }}/'
     meta:
       server: 2
       workstation: 2
@@ -17,10 +17,10 @@ command:
       NIST800-53R5: AU-12
   auditd_6_2_3_3_cnf:
     title: 6.2.3.3 | Ensure events that modify the sudo log file are collected | conf check
-    exec: 'grep -Phs -- ''sudo.log'' /etc/audit/rules.d/*.rules'
+    exec: 'grep -Fhs -- ''sudo_log_file'' /etc/audit/rules.d/*.rules'
     exit-status: 0
     stdout:
-    - '/^\s*(-w /var/log/sudo\.log/? -p wa -k sudo_log_file|-a (always,exit|exit,always)( -F arch=b(32|64))? -S all -F (path|dir)=/var/log/sudo\.log/? -F perm=wa (-k |-F key=)sudo_log_file)\s*$/'
+    - '/^\s*(-w {{ .Vars.rhel9cis_sudolog_location }}/? -p wa -k sudo_log_file|-a (always,exit|exit,always)( -F arch=b(32|64))? -S all -F (path|dir)={{ .Vars.rhel9cis_sudolog_location }}/? -F perm=wa (-k |-F key=)sudo_log_file)\s*$/'
     meta:
       server: 2
       workstation: 2
@@ -29,10 +29,10 @@ command:
       NIST800-53R5: AU-12
   auditd_6_2_3_3_live:
     title: 6.2.3.3 | Ensure events that modify the sudo log file are collected | running
-    exec: 'auditctl -l | grep -P -- ''sudo.log'''
+    exec: 'auditctl -l | grep -F -- ''sudo_log_file'''
     exit-status: 0
     stdout:
-    - '/^\s*(-w /var/log/sudo\.log/? -p wa -k sudo_log_file|-a (always,exit|exit,always)( -F arch=b(32|64))? -S all -F (path|dir)=/var/log/sudo\.log/? -F perm=wa (-k |-F key=)sudo_log_file)\s*$/'
+    - '/^\s*(-w {{ .Vars.rhel9cis_sudolog_location }}/? -p wa -k sudo_log_file|-a (always,exit|exit,always)( -F arch=b(32|64))? -S all -F (path|dir)={{ .Vars.rhel9cis_sudolog_location }}/? -F perm=wa (-k |-F key=)sudo_log_file)\s*$/'
     meta:
       server: 2
       workstation: 2

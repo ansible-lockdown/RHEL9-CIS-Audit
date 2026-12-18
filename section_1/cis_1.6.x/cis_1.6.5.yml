@@ -2,16 +2,17 @@
 
 {{ if .Vars.rhel9cis_level_1 }}
   {{ if .Vars.rhel9cis_rule_1_6_5 }}
-file:
+command:
   crypto_policies_no_ssh_chacha20:
     title: 1.6.5 | Ensure system wide crypto policy disables chacha20- poly1305 for ssh
     skip: {{ not .Vars.rhel9cis_crypto_policy_ansiblemanaged }}
     skip-reason: the crypto policy is not managed, rhel9cis_crypto_policy_ansiblemanaged is false
-    path: /etc/crypto-policies/state/CURRENT.pol
-    exists: true
-    contents:
-    - '/(?i)^\s*cipher@openssh-server\s*=/'
-    - '!/(?i)^\s*cipher@(lib|open)ssh(-server|-client)?\s*=.*\bchacha20-poly1305\b/'
+    exec: |
+      awk -F ' = ' -v p=cipher '$1 == p { g = $2 } $1 ~ ("^" p "@(libssh|openssh-client|openssh-server)$") { split($1, k, "@"); s[k[2]] = $2 } END { n = split("libssh openssh-client openssh-server", b, " "); for (i = 1; i <= n; i++) print b[i] ": " ((b[i] in s) ? s[b[i]] : g) }' /etc/crypto-policies/state/CURRENT.pol
+    exit-status: 0
+    stdout:
+    - '/^openssh-server: /'
+    - '!/(?i)\bchacha20-poly1305\b/'
     meta:
       server: 1
       workstation: 1

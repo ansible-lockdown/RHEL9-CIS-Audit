@@ -17,16 +17,14 @@ command:
       CIS_ID:
       - 2.1.19
       NIST800-53R5: CM-7
-file:
-  cis_2_1_19_postfix_main_cf:
+  cis_2_1_19_postfix_inet_interfaces:
     title: 2.1.19 | Ensure mail transfer agents are configured for local-only mode | postfix inet_interfaces
     skip: {{ or .Vars.rhel9cis_is_mail_server (not .Vars.rhel9cis_mta_postfix_installed) }}
     skip-reason: this host is a mail server or postfix is not installed
-    path: /etc/postfix/main.cf
-    exists: true
-    contents:
-    - '/^\s*inet_interfaces\s*=\s*(loopback-only|localhost)\s*$/'
-    - '!/^\s*inet_interfaces\s*=\s*(all|ipv4|ipv6)\b/'
+    exec: postconf -h inet_interfaces
+    exit-status: 0
+    stdout:
+    - '/^\s*(loopback-only|localhost|127\.0\.0\.1|\[?::1\]?)(\s*,\s*(localhost|127\.0\.0\.1|\[?::1\]?))*\s*$/'
     meta:
       server: 1
       workstation: 1

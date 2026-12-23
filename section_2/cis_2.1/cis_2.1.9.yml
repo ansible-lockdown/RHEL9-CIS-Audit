@@ -37,6 +37,7 @@ service:
     skip-reason: a message access server is required, rhel9cis_message_server is true
     name: dovecot.socket
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1
@@ -49,6 +50,7 @@ service:
     skip-reason: a message access server is required, rhel9cis_message_server is true
     name: dovecot.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1
@@ -61,6 +63,7 @@ service:
     skip-reason: a message access server is required, rhel9cis_message_server is true
     name: cyrus-imapd.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

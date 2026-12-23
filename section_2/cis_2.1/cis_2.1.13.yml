@@ -27,6 +27,7 @@ service:
     skip-reason: an rsync server is required, rhel9cis_rsync_server is true
     name: rsyncd.socket
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1
@@ -41,6 +42,7 @@ service:
     skip-reason: an rsync server is required, rhel9cis_rsync_server is true
     name: rsyncd.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

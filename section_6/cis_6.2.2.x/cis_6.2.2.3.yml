@@ -5,11 +5,11 @@
 command:
   logs_full_auditd_conf:
     title: 6.2.2.3 | Ensure system is disabled when audit logs are full
-    exec: grep -E "disk.*action" /etc/audit/auditd.conf
+    exec: grep -iE "disk.*action" /etc/audit/auditd.conf
     exit-status: 0
     stdout:
-    - '/^\s*disk_full_action\s*=\s*(halt|single)\s*$/'
-    - '/^\s*disk_error_action\s*=\s*(syslog|halt|single)\s*$/'
+    - '/(?i)^\s*disk_full_action\s*=\s*(halt|single)\s*$/'
+    - '/(?i)^\s*disk_error_action\s*=\s*(syslog|halt|single)\s*$/'
     meta:
       server: 2
       workstation: 2

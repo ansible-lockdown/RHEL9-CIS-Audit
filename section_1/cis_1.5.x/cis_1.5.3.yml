@@ -15,10 +15,10 @@ kernel-param:
 command:
   fs_suid_dumpable_persistent:
     title: 1.5.3 | Ensure fs.suid_dumpable is configured | effective persistent setting
-    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*fs[.]suid_dumpable[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
+    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*-?fs[./]suid_dumpable[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
     exit-status: 0
     stdout:
-    - '/^\s*fs\.suid_dumpable\s*=\s*0$/'
+    - '/^\s*-?fs[.\/]suid_dumpable\s*=\s*0$/'
     meta:
       server: 1
       workstation: 1

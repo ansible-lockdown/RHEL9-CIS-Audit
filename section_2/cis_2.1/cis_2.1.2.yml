@@ -25,6 +25,7 @@ service:
     skip-reason: the avahi daemon is required, rhel9cis_avahi_server is true
     name: avahi-daemon.socket
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 2
@@ -37,6 +38,7 @@ service:
     skip-reason: the avahi daemon is required, rhel9cis_avahi_server is true
     name: avahi-daemon.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 2

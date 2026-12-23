@@ -9,7 +9,7 @@ command:
     exit-status: 0
     stdout:
     - '/^\s*\*\s+hard\s+core\s+0\s*$/'
-    - '!/hard\s+core\s+([1-9]|unlimited|infinity)/'
+    - '!/hard\s+core\s+(-|[1-9]|unlimited|infinity)/'
     meta:
       server: 1
       workstation: 1

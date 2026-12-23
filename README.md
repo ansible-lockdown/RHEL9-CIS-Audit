@@ -24,7 +24,7 @@ Tested on
 
 ## Requirements
 
-You must have [syver](https://github.com/krameff/syver) >= 0.20.0 available on the host you would like to test. The audit
+You must have [syver](https://github.com/krameff/syver) >= 0.22.0 available on the host you would like to test. The audit
 content uses the goss file format, which syver reads unchanged.
 
 You must have sudo/root access to the system, as some commands require elevated privileges.

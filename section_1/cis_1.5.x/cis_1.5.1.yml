@@ -20,10 +20,10 @@ kernel-param:
 command:
   fs_protected_hardlinks_persistent:
     title: 1.5.1 | Ensure fs.protected_hardlinks is configured | effective persistent setting
-    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*fs[.]protected_hardlinks[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
+    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*-?fs[./]protected_hardlinks[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
     exit-status: 0
     stdout:
-    - '/^\s*fs\.protected_hardlinks\s*=\s*1$/'
+    - '/^\s*-?fs[.\/]protected_hardlinks\s*=\s*1$/'
     meta:
       server: 1
       workstation: 1

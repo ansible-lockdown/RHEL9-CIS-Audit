@@ -25,6 +25,7 @@ service:
     skip-reason: an SNMP server is required, rhel9cis_snmp_server is true
     name: snmpd.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

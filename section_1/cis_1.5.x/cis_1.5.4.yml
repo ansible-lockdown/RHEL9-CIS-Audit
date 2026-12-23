@@ -20,10 +20,10 @@ kernel-param:
 command:
   kernel_dmesg_restrict_persistent:
     title: 1.5.4 | Ensure kernel.dmesg_restrict is configured | effective persistent setting
-    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*kernel[.]dmesg_restrict[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
+    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*-?kernel[./]dmesg_restrict[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
     exit-status: 0
     stdout:
-    - '/^\s*kernel\.dmesg_restrict\s*=\s*1$/'
+    - '/^\s*-?kernel[.\/]dmesg_restrict\s*=\s*1$/'
     meta:
       server: 1
       workstation: 1

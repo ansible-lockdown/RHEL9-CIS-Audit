@@ -5,7 +5,7 @@
 command:
   password_character_changed:
     title: 5.3.3.2.1 | Ensure password number of changed characters is configured
-    exec: grep -Psi -- '^\h*difok\h*=\h*([2-9]|[1-9][0-9]+)\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf
+    exec: grep -Psi -- '^\h*difok\h*=\h*\d+\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf
     exit-status:
       or:
       - 0
@@ -13,6 +13,7 @@ command:
       - 2
     stdout:
     - '/.*\:\s*difok\s*=\s*([2-9]|[1-9][0-9]+)\b/'
+    - '!/(?i):\s*difok\s*=\s*[01]\b/'
     meta:
       server: 1
       workstation: 1

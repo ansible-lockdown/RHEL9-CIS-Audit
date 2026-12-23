@@ -27,6 +27,7 @@ service:
     skip-reason: a web proxy server is required, rhel9cis_squid_server is true
     name: squid.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

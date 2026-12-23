@@ -25,6 +25,7 @@ service:
     skip-reason: a DNS server is required, rhel9cis_dns_server is true
     name: named.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

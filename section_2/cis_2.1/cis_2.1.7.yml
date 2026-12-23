@@ -27,6 +27,7 @@ service:
     skip-reason: a samba server is required, rhel9cis_samba_server is true
     name: smb.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

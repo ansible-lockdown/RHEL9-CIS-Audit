@@ -27,6 +27,7 @@ service:
     skip-reason: autofs is required, rhel9cis_autofs_services is true
     name: autofs.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 2

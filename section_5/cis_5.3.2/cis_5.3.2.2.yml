@@ -42,8 +42,8 @@ command:
     exit-status: 0
     stdout:
     - '/Current configuration is valid/'
-    skip: {{ not .Vars.rhel9cis_disruption_high }}
-    skip-reason: rhel9cis_disruption_high is false, the role does not change this setting
+    skip: {{ or (not .Vars.rhel9cis_disruption_high) (not .Vars.rhel9cis_allow_authselect_updates) }}
+    skip-reason: rhel9cis_disruption_high or rhel9cis_allow_authselect_updates is false, the role does not manage the authselect profile
     meta:
       server: 1
       workstation: 1

@@ -6,7 +6,15 @@ command:
   logfile_access_configured:
     title: 6.1.3.1 | Ensure access to all logfiles has been configured
     exec: |
-      find -L /var/log -type f \( -perm /0137 -o ! -user root -o ! -group root \) -exec stat -Lc '%n %U %G %a' {} + 2>/dev/null | EX='{{ range $i, $e := .Vars.rhel9cis_logfile_perms_exclude }}{{ if $i }}|{{ end }}{{ $e }}{{ end }}' awk '
+      svc="$(find -L /var/log -type f ! -user root -printf '%u|%g\n' 2>/dev/null | sort -u | while IFS='|' read -r u g; do
+        sh="$(getent passwd "$u" | cut -d: -f7)"
+        if [ -n "$sh" ] && ! grep -Fxq -- "$sh" /etc/shells; then
+          echo "$u"
+          id -Gnz -- "$u" | tr '\0' '\n' | grep -Fxq -- "$g" && echo "$u|$g"
+        fi
+      done)"
+      find -L /var/log -type f \( -perm /0137 -o ! -user root -o ! -group root \) -exec stat -Lc '%n|%U|%G|%a' {} + 2>/dev/null | SVC="$svc" EX='{{ range $i, $e := .Vars.rhel9cis_logfile_perms_exclude }}{{ if $i }}|{{ end }}{{ $e }}{{ end }}' awk -F'|' '
+      BEGIN { n=split(ENVIRON["SVC"], a, "\n"); for (i=1; i<=n; i++) svc[a[i]]=1 }
       { f=$1; u=$2; g=$3; m=strtonum("0" $4); n=f; sub(/.*\//, "", n)
         if (ENVIRON["EX"] != "" && f ~ ENVIRON["EX"]) next
         if (f == "/var/log/README") { mask=91; ok=(u=="root" && g=="root") }
@@ -14,8 +22,8 @@ command:
         else if (n ~ /\.journal~?$/) { mask=95; ok=(u=="root" && (g=="root" || g=="systemd-journal")) }
         else if (f ~ /^\/var\/log\/(apt\/|dnf\.|dnf5\.log|hawkey\.log|zypp\/|zypper\.log|yum\.log)/) { mask=91; ok=(u=="root" && (g=="root" || g=="adm")) }
         else if (n ~ /^(cloud-init\.log|localmessages|waagent\.log)/) { mask=91; ok=((u=="root" || u=="syslog") && (g=="root" || g=="adm")) }
-        else if (u != "root" && u != "syslog") { mask=95; ok=1 }
-        else { mask=95; ok=(g=="root" || g=="adm") }
+        else if (u != "root" && u != "syslog" && (u in svc)) { mask=95; ok=(g=="root" || g=="adm" || ((u "|" g) in svc)) }
+        else { mask=95; ok=((u=="root" || u=="syslog") && (g=="root" || g=="adm")) }
         if (and(m, mask) != 0 || !ok) print "FAIL: " f " " u " " g " " $4 }'
       echo check_complete
     exit-status: 0

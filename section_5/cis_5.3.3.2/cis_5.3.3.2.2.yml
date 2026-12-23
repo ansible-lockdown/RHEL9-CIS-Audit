@@ -5,7 +5,7 @@
 command:
   password_minlen:
     title: 5.3.3.2.2 | Ensure password length is configured
-    exec: grep -Psi -- '^\h*minlen\h*=\h*(1[4-9]|[2-9][0-9]|[1-9][0-9]{2,})\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf
+    exec: grep -Psi -- '^\h*minlen\h*=\h*\d+\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf
     exit-status:
       or:
       - 0
@@ -13,6 +13,7 @@ command:
       - 2
     stdout:
     - '/.*\:\s*minlen\s*=\s*(1[4-9]|[2-9][0-9]|[1-9][0-9]{2,})\b/'
+    - '!/(?i):\s*minlen\s*=\s*([0-9]|1[0-3])\b/'
     meta:
       server: 1
       workstation: 1

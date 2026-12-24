@@ -25,6 +25,7 @@ service:
     skip-reason: cockpit is required, rhel9cis_cockpit_server is true
     name: cockpit.socket
     masked: true
+    running: false
     meta:
       server: 2
       workstation: 2
@@ -37,6 +38,7 @@ service:
     skip-reason: cockpit is required, rhel9cis_cockpit_server is true
     name: cockpit.service
     masked: true
+    running: false
     meta:
       server: 2
       workstation: 2

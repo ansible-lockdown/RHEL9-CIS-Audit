@@ -23,6 +23,23 @@
 - 6.2.4.1 - 6.2.4.4: empty log_file and missing log directory fail
 - 6.2.4.8 - 6.2.4.10: one file test per audit tool
 - 7.2.2: shadow checked with a file test
+- 1.6.4 - 1.6.6: openssh policy scope read
+- 6.1.3.1: logs owned by login accounts fail, file names with spaces handled
+- README: minimum syver version corrected
+- 1.3.1.2, 1.4.5: fail when no boot entry can be read
+- 1.3.1.3: mls policy accepted
+- 1.4.2: umask=0077 accepted for /boot/efi
+- 1.5.1 - 1.5.7: slash form of sysctl names read
+- 1.5.8: negative core limits fail
+- 2.1.x: masked services must not be running
+- 5.3.2.2: skipped when authselect is not managed
+- 5.3.3.2.1, 5.3.3.2.2, 5.3.3.2.4, 5.3.3.2.5: weak values in any file fail
+- 5.3.3.4.3, 5.3.3.4.4: commented lines ignored
+- 5.4.1.3: existing users skipped unless rhel9cis_force_user_warnage is set
+- 6.1.2.3: file creation mode matched in any case
+- 6.1.3.1: domain service accounts and log groups checked
+- 6.2.2.2 - 6.2.2.4: upper case values accepted
+- 6.3.3: commented lines ignored
 
 ## November 2026 - QA fixes
 

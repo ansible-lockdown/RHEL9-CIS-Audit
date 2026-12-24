@@ -27,6 +27,7 @@ service:
     skip-reason: a telnet server is required, rhel9cis_telnet_server is true
     name: telnet.socket
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

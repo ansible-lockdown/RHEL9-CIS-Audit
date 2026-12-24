@@ -8,7 +8,7 @@ command:
     skip: {{ not .Vars.rhel9cis_crypto_policy_ansiblemanaged }}
     skip-reason: the crypto policy is not managed, rhel9cis_crypto_policy_ansiblemanaged is false
     exec: |
-      awk -F ' = ' -v p=cipher '$1 == p { g = $2 } $1 ~ ("^" p "@(libssh|openssh-client|openssh-server)$") { split($1, k, "@"); s[k[2]] = $2 } END { n = split("libssh openssh-client openssh-server", b, " "); for (i = 1; i <= n; i++) print b[i] ": " ((b[i] in s) ? s[b[i]] : g) }' /etc/crypto-policies/state/CURRENT.pol
+      awk -F ' = ' -v p=cipher '$1 == p { g = $2 } $1 ~ ("^" p "@(libssh|openssh|openssh-client|openssh-server)$") { split($1, k, "@"); s[k[2]] = $2 } END { n = split("libssh openssh-client openssh-server", b, " "); for (i = 1; i <= n; i++) print b[i] ": " ((b[i] in s) ? s[b[i]] : ((b[i] ~ /^openssh-/ && ("openssh" in s)) ? s["openssh"] : g)) }' /etc/crypto-policies/state/CURRENT.pol
     exit-status: 0
     stdout:
     - '/^openssh-server: /'

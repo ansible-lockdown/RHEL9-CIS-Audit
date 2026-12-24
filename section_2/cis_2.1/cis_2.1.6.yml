@@ -25,6 +25,7 @@ service:
     skip-reason: dnsmasq is required, rhel9cis_dnsmasq_server is true
     name: dnsmasq.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

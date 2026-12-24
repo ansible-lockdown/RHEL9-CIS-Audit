@@ -8,7 +8,7 @@ file:
     path: /etc/pam.d/password-auth
     exists: true
     contents:
-    - '/password\s+([^#\n\r]+)\s+pam_unix\.so.*use_authtok/'
+    - '/^\s*password\s+[^#\n\r]+\s+pam_unix\.so\b.*\suse_authtok\b/'
     skip: {{ not .Vars.rhel9cis_disruption_high }}
     skip-reason: rhel9cis_disruption_high is false, the role does not change this setting
     meta:
@@ -22,7 +22,7 @@ file:
     path: /etc/pam.d/system-auth
     exists: true
     contents:
-    - '/password\s+([^#\n\r]+)\s+pam_unix\.so.*use_authtok/'
+    - '/^\s*password\s+[^#\n\r]+\s+pam_unix\.so\b.*\suse_authtok\b/'
     skip: {{ not .Vars.rhel9cis_disruption_high }}
     skip-reason: rhel9cis_disruption_high is false, the role does not change this setting
     meta:

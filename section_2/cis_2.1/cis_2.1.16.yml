@@ -25,6 +25,7 @@ service:
     skip-reason: a TFTP server is required, rhel9cis_tftp_server is true
     name: tftp.socket
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1
@@ -37,6 +38,7 @@ service:
     skip-reason: a TFTP server is required, rhel9cis_tftp_server is true
     name: tftp.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

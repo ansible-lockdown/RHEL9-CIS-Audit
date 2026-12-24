@@ -25,6 +25,7 @@ service:
     skip-reason: a DHCP server is required, rhel9cis_dhcp_server is true
     name: dhcpd.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1
@@ -37,6 +38,7 @@ service:
     skip-reason: a DHCP server is required, rhel9cis_dhcp_server is true
     name: dhcpd6.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

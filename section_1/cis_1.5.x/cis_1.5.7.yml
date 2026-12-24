@@ -18,10 +18,10 @@ kernel-param:
 command:
   kernel_yama_ptrace_scope_persistent:
     title: 1.5.7 | Ensure kernel.yama.ptrace_scope is configured | effective persistent setting
-    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*kernel[.]yama[.]ptrace_scope[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
+    exec: "/usr/lib/systemd/systemd-sysctl --cat-config | grep -Eo '^[[:space:]]*-?kernel[./]yama[./]ptrace_scope[[:space:]]*=[[:space:]]*[^[:space:]]+' | tail -n 1"
     exit-status: 0
     stdout:
-    - '/^\s*kernel\.yama\.ptrace_scope\s*=\s*(1|2|3)$/'
+    - '/^\s*-?kernel[.\/]yama[.\/]ptrace_scope\s*=\s*(1|2|3)$/'
     meta:
       server: 1
       workstation: 1

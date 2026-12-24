@@ -55,9 +55,8 @@ command:
       if [ -z "$l_opts" ]; then
         echo "efi_not_in_fstab"
       else
-        for l_opt in fmask=0077 uid=0 gid=0; do
-          echo ",$l_opts," | grep -q ",$l_opt," || echo "efi_missing: $l_opt"
-        done
+        echo ",$l_opts," | grep -qE ',(fmask|umask)=0?[0-7]?77,' || echo "efi_missing: fmask=0077"
+        echo ",$l_opts," | grep -E ',(uid|gid)=' | grep -oE '(uid|gid)=[^,]+' | grep -vE '=(0|root)$' | sed 's/^/efi_missing: not root, /'
         echo "efi_options_checked"
       fi
     exit-status: 0

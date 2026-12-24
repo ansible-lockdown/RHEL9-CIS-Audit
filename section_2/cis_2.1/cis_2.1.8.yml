@@ -27,6 +27,7 @@ service:
     skip-reason: an FTP server is required, rhel9cis_ftp_server is true
     name: vsftpd.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1

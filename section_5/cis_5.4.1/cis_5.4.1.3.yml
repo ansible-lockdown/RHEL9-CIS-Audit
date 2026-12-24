@@ -30,6 +30,8 @@ command:
     stdout:
     - '/^scan_done$/'
     - '!/^FAIL:/'
+    skip: {{ not .Vars.rhel9cis_force_user_warnage }}
+    skip-reason: rhel9cis_force_user_warnage is false, existing accounts are not changed by the role
     meta:
       server: 1
       workstation: 1

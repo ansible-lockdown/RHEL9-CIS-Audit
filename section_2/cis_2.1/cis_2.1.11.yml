@@ -25,6 +25,7 @@ service:
     skip-reason: a print server is required, rhel9cis_print_server is true
     name: cups.socket
     masked: true
+    running: false
     meta:
       server: 1
       workstation: NA
@@ -37,6 +38,7 @@ service:
     skip-reason: a print server is required, rhel9cis_print_server is true
     name: cups.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: NA

@@ -27,6 +27,7 @@ service:
     skip-reason: rpcbind is required, rhel9cis_rpc_server is true
     name: rpcbind.socket
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1
@@ -41,6 +42,7 @@ service:
     skip-reason: rpcbind is required, rhel9cis_rpc_server is true
     name: rpcbind.service
     masked: true
+    running: false
     meta:
       server: 1
       workstation: 1
